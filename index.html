@@ -1,33 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <style>
-    body { font-family: sans-serif; padding: 40px; background-color: #f4f4f9; }
-    button { background-color: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
-    input { padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Financiero de Márgenes</title>
+  <!-- Librería de diseño profesional Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-6">
 
-  <h2>Calculadora de IVA (21%)</h2>
-  <input type="number" id="importe" placeholder="Escribe un importe (€)">
-  <button onclick="calcular()">Calcular Total</button>
-  <p id="resultado">Total: 0 €</p>
+  <div class="max-w-lg w-full bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-8">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Herramienta de Análisis</span>
+        <h1 class="text-2xl font-bold text-white mt-1">Simulador de Rentabilidad</h1>
+      </div>
+      <span class="bg-slate-700 text-slate-300 text-xs px-3 py-1 rounded-full">v2.0</span>
+    </div>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Precio de venta al cliente (€ sin IVA)</label>
+        <input type="number" id="precio" value="1500" oninput="simular()"
+          class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500">
+      </div>
+
+      <div>
+        <label class="block text-sm text-slate-400 mb-1">Coste directo de ejecución (€)</label>
+        <input type="number" id="coste" value="450" oninput="simular()"
+          class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500">
+      </div>
+    </div>
+
+    <!-- Panel de Resultados en Vivo -->
+    <div class="mt-8 pt-6 border-t border-slate-700 grid grid-cols-2 gap-4">
+      <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/50">
+        <p class="text-xs text-slate-400">Beneficio Neto</p>
+        <p id="beneficio" class="text-2xl font-bold text-emerald-400 mt-1">1.050,00 €</p>
+      </div>
+      <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/50">
+        <p class="text-xs text-slate-400">Margen Bruto (%)</p>
+        <p id="margen" class="text-2xl font-bold text-white mt-1">70,0 %</p>
+      </div>
+    </div>
+
+    <div class="mt-4 bg-slate-900/60 p-4 rounded-xl border border-slate-700/50 flex justify-between items-center">
+      <span class="text-sm text-slate-400">Precio final con IVA (21%)</span>
+      <span id="conIva" class="text-lg font-semibold text-slate-200">1.815,00 €</span>
+    </div>
+  </div>
 
   <script>
-    function calcular() {
-      let base = Number(document.getElementById("importe").value);
-      let total = base * 1.21;
-      let texto = document.getElementById("resultado");
-      texto.innerText = "Total con IVA: " + total.toFixed(2) + " €";
-      
-      if (total > 1000) {
-        texto.style.color = "green";
-        texto.style.fontWeight = "bold";
-      } else {
-        texto.style.color = "black";
-      }
+    function simular() {
+      const precio = Number(document.getElementById("precio").value) || 0;
+      const coste = Number(document.getElementById("coste").value) || 0;
+      const beneficio = precio - coste;
+      const margen = precio > 0 ? (beneficio / precio) * 100 : 0;
+      const conIva = precio * 1.21;
+
+      const elBeneficio = document.getElementById("beneficio");
+      elBeneficio.innerText = beneficio.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      elBeneficio.className = beneficio >= 0 ? "text-2xl font-bold text-emerald-400 mt-1" : "text-2xl font-bold text-rose-500 mt-1";
+
+      document.getElementById("margen").innerText = margen.toFixed(1) + " %";
+      document.getElementById("conIva").innerText = conIva.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
     }
+    simular();
   </script>
 
 </body>
