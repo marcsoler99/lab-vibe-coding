@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background-color: #f4f4f9; }
+    button { background-color: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+    input { padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+  <h2>Calculadora de IVA (21%)</h2>
+  <input type="number" id="importe" placeholder="Escribe un importe (€)">
+  <button onclick="calcular()">Calcular Total</button>
+  <p id="resultado">Total: 0 €</p>
+
+  <script>
+    function calcular() {
+      let base = Number(document.getElementById("importe").value);
+      let total = base * 1.21;
+      let texto = document.getElementById("resultado");
+      texto.innerText = "Total con IVA: " + total.toFixed(2) + " €";
+      
+      if (total > 1000) {
+        texto.style.color = "green";
+        texto.style.fontWeight = "bold";
+      } else {
+        texto.style.color = "black";
+      }
+    }
+  </script>
+
+</body>
+</html>
